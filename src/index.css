@@ -1,0 +1,371 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+/* CHMSU Student Information System (SIS) Inspired Design System */
+:root {
+  --chmsu-green: #0e7a3a;
+  --chmsu-green-dark: #095929;
+  --chmsu-green-deep: #063d1c;
+  --chmsu-green-light: #139648;
+  --chmsu-gold: #c2851a;
+  --chmsu-gold-light: #f7f0e4;
+  --chmsu-orange: #b4690e;
+  --chmsu-navy: #0f172a;
+
+  /* Compatibility aliases */
+  --sdca-crimson: var(--chmsu-green);
+  --sdca-crimson-dark: var(--chmsu-green-dark);
+  --sdca-crimson-light: var(--chmsu-green-light);
+  --sdca-gold: var(--chmsu-gold);
+  --sdca-gold-light: var(--chmsu-gold-light);
+  --sdca-navy: var(--chmsu-navy);
+}
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family:
+      "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+    margin: 0;
+    background-color: #f4f5f7;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+@layer components {
+  .font-brand {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family:
+      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* CHMSU SIS Pill Badges (matching "Passed" and amber status pills) */
+  .badge-cleared {
+    color: #0e7a3a;
+    background-color: #ecfdf3;
+    border: 1px solid #86efac;
+  }
+
+  .badge-minor {
+    color: #9a5b13;
+    background-color: #f7f0e4;
+    border: 1px solid #e2c89c;
+  }
+
+  .badge-major {
+    color: #b45309;
+    background-color: #fff3e0;
+    border: 1px solid #fcd34d;
+  }
+
+  .badge-pending {
+    color: #b4690e;
+    background-color: #f7f0e4;
+    border: 1px solid #e5d0ae;
+  }
+
+  .badge-uncleared {
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+  }
+
+  /* CHMSU SIS Warm Amber Callout Box */
+  .sis-amber-box {
+    background-color: #f7f0e4;
+    border: 1px solid #e5d0ae;
+    color: #b4690e;
+  }
+
+  /* CHMSU SIS Tinted Info Summary Box */
+  .sis-info-box {
+    background-color: #f8faf9;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+  }
+
+  .card-modern {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+  }
+
+  .transition-smooth {
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-screen {
+    animation: svmsFadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-card {
+    animation: svmsFadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .stagger-1 {
+    animation-delay: 0ms;
+  }
+
+  .stagger-2 {
+    animation-delay: 50ms;
+  }
+
+  .stagger-3 {
+    animation-delay: 100ms;
+  }
+
+  .stagger-4 {
+    animation-delay: 150ms;
+  }
+
+  .animate-modal {
+    animation: svmsScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-dropdown {
+    animation: svmsSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-backdrop {
+    animation: svmsFadeIn 0.18s ease-out both;
+  }
+
+  .interactive-card {
+    transition:
+      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .interactive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+  }
+
+  .interactive-card:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  .btn-press {
+    transition:
+      transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.16s ease,
+      box-shadow 0.16s ease,
+      filter 0.16s ease;
+  }
+
+  .btn-press:active {
+    transform: scale(0.97);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 0.625rem;
+    background-color: #ffffff;
+    padding: 0.575rem 0.85rem;
+    color: #1e293b;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    outline: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .field:hover {
+    border-color: #9ca3af;
+  }
+
+  .field:focus {
+    border-color: var(--chmsu-green);
+    box-shadow: 0 0 0 3px rgba(14, 122, 58, 0.12);
+  }
+
+  /* Official A4 Bond Paper Sheet with Arial 12pt Typography */
+  .a4-paper-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm 16mm;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+    line-height: 1.45;
+    border: 1px solid #d1d5db;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.08),
+      0 12px 32px -4px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .a4-paper-sheet table {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+  }
+}
+
+@keyframes svmsFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes svmsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes svmsScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes svmsSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive screen adaptation for A4 preview on narrow mobile/tablet web browsers (Print remains strict 210mm x 297mm Arial 12pt) */
+@media screen and (max-width: 860px) {
+  .a4-paper-sheet {
+    width: 100%;
+    min-width: 680px;
+    min-height: auto;
+    padding: 10mm 12mm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen,
+  .animate-card,
+  .animate-modal,
+  .animate-dropdown,
+  .animate-backdrop {
+    animation: none !important;
+  }
+
+  .interactive-card,
+  .btn-press,
+  .transition-smooth {
+    transition: none !important;
+  }
+}
+
+/* Print styles for official CHMSU A4 reports & stationery */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-area,
+  #printable-area * {
+    visibility: visible;
+  }
+
+  #printable-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    padding: 14mm 16mm !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .animate-screen,
+  .animate-card,
+  .animate-modal,
+  .animate-dropdown,
+  .animate-backdrop {
+    animation: none !important;
+    transform: none !important;
+  }
+}

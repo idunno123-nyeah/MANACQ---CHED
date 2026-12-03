@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment secrets & local runtime files
+.env
+server/.session-secret
+server/svms.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Agent configs & manuscript/document files (excluded from system repo)
+AGENTS.md
+.agent/
+.agents/
+*.docx
+*.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
